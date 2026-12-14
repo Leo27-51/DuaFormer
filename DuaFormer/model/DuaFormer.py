@@ -1,11 +1,6 @@
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-from layers.Transformer_EncDec import Encoder, EncoderLayer
-from layers.SelfAttention_Family import FullAttention, AttentionLayer
-from layers.Embed import DataEmbedding_inverted
-import numpy as np
-from layers import PAM
+from layers.Transformer_EncDec import Encoder
 from layers.PAM import PyramidalAttentionLayer
 
 
@@ -77,7 +72,7 @@ class DualBranchEmbedding(nn.Module):
 
         # 垂直维度特征提取 (处理每个时间步在变量维度上的特征)
         # [batch_size, seq_len, num_vars] -> [batch_size, num_vars, seq_len]
-        x_v = x.permute(0, 2, 1)
+        x_v = x.permute(0, 2, 1)  # Same histories as x_h, with independent weights.
         # [batch_size, num_vars, seq_len] -> [batch_size, num_vars, d_model]
         v_features = self.vertical_branch(x_v)
 

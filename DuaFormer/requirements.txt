@@ -1,8 +1,6 @@
-python==3.9
-pandas==1.5.3
-scikit-learn==1.2.2
-numpy==1.23.5
-matplotlib==3.7.0
-torch==2.0.0
-reformer-pytorch==1.4.4
-sktime==0.37.0
+# Paper environment: Python 3.12. Install the appropriate torch build first.
+torch==2.8.0
+numpy==2.3.2
+pandas==2.2.3
+scikit-learn==1.7.2
+matplotlib==3.10.5

@@ -1,3 +1,4 @@
+# Modified for DuaFormer: pyramid attention over variable tokens.
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -137,8 +138,7 @@ class MultiHeadAttention(nn.Module):
 
         # 屏蔽掉注意力矩阵中那些没有连接的节点对
         if self.mask:
-            num = torch.tensor(-2 ** 15 + 1)
-            num = num.to(torch.float32).to(device)
+            num = attention.new_tensor(-2 ** 15 + 1)
             attention = torch.where(mask, attention, num)  #  如果mask某元素是fasle,那么attention矩阵的对应位置应填入负无穷数值(即num),这样的话在执行softmax之后负无穷对应的位置应当趋近于0
         # softmax
         attention = F.softmax(attention, dim=-1)
