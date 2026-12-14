@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import math
 
-from sktime.libs.uni2ts.module.ffn import F
+import torch.nn.functional as F
 
 
 class PositionalEmbedding(nn.Module):

@@ -6,10 +6,26 @@ The [paper runner](DuaFormer/paper.py) trains the **DuaFormer** column of the ma
 
 ## Quick start
 
-Run these commands from the repository root in a Python 3.12 environment. The main experiments used Linux, PyTorch 2.8.0 with CUDA 12.8 and TF32 on an RTX PRO 6000. For a GPU installation, install the appropriate [PyTorch build](https://pytorch.org/get-started/locally/) before the remaining packages.
+Run commands from the repository root. The training server used CPython 3.12.3 on Linux x86-64, PyTorch 2.8.0+cu128, CUDA 12.8, cuDNN 9.10.2.21 and TF32 on an RTX PRO 6000.
+
+| Package | Version | Role |
+| --- | --- | --- |
+| torch | 2.8.0 | Training, prediction and readout fitting |
+| numpy | 2.3.2 | Numeric arrays and seeding |
+| pandas | 2.2.3 | Dataset loading |
+| scikit-learn | 1.7.2 | Training-set standardization |
+| matplotlib | 3.10.5 | Original runner's plotting utilities |
+| einops | 0.8.1 | Retained attention utilities |
+
+Choose one installation command in a clean Python 3.12 environment.
+
+- Standard installation: `python -m pip install -r requirements.txt`. The [core requirements](DuaFormer/requirements.txt) work with an existing compatible PyTorch 2.8.0 build.
+- Training server environment: `python -m pip install -r DuaFormer/requirements-cu128.txt`. This [GPU requirements file](DuaFormer/requirements-cu128.txt) includes the recorded Linux CPython 3.12 wheel with its SHA-256 digest and the scientific and CUDA dependency versions. Use a compatible NVIDIA driver.
+
+The optional upstream Reformer layer requires `reformer-pytorch==1.4.4` from the original project configuration. DuaFormer does not use that layer. The embedding utility imports PyTorch interpolation directly.
 
 ```sh
-python -m pip install -r DuaFormer/requirements.txt
+python -m pip check
 python DuaFormer/paper.py --smoke --output check
 python -m unittest discover -s DuaFormer -p test_paper.py -v
 ```

@@ -1,0 +1,2 @@
+# Install the core dependencies from the repository root.
+-r DuaFormer/requirements.txt

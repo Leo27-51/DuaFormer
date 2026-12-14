@@ -1,6 +1,25 @@
-# Paper environment: Python 3.12. Install the appropriate torch build first.
+# DuaFormer main experiments: CPython 3.12.3, Linux x86_64.
+# GPU run: PyTorch 2.8.0+cu128, CUDA 12.8, cuDNN 9.10.2.21, TF32.
+# For the recorded GPU build use requirements-cu128.txt instead.
+# Python, CUDA and the GPU driver are environment settings.
+
+# Training, forecasting, data loading and train-only standardization
 torch==2.8.0
 numpy==2.3.2
 pandas==2.2.3
 scikit-learn==1.7.2
+
+# Plotting in the original experiment runner
 matplotlib==3.10.5
+
+# Retained attention utilities
+einops==0.8.1
+
+# Additional versions recorded in the experiment environment
+# (installed transitively by the standard requirements above)
+# scipy==1.18.1
+# joblib==1.6.0
+# threadpoolctl==3.8.0
+# python-dateutil==2.9.0.post0
+# pytz==2026.6
+# tzdata==2026.6
